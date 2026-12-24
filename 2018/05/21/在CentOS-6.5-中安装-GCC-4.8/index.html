@@ -217,7 +217,7 @@
 
       
         <p>因为最近使用 Dlib，要求使用 C++11，所以必须在 Centos 6.5上使用 gcc 4.8 以上版本，因此记录一下安装的过程:</p>
-<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">cd</span> /etc/yum.repos.d</span><br><span class="line">wget http://people.centos.org/tru/devtools-2/devtools-2.repo -O /etc/yum.repos.d/devtools-2.repo</span><br><span class="line">yum install devtoolset-2-gcc devtoolset-2-binutils devtoolset-2-gcc-c++</span><br><span class="line">scl <span class="built_in">enable</span> devtoolset-2 bash</span><br></pre></td></tr></table></figure>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">cd</span> /etc/yum.repos.d</span><br><span class="line">wget http://people.centos.org/tru/devtools-2/devtools-2.repo <span class="attr">-O</span> /etc/yum.repos.d/devtools-2.repo</span><br><span class="line">yum install devtoolset-2-gcc devtoolset-2-binutils devtoolset-2-gcc-c++</span><br><span class="line">scl <span class="built_in">enable</span> devtoolset-2 bash</span><br></pre></td></tr></table></figure>
     </div>
 
     

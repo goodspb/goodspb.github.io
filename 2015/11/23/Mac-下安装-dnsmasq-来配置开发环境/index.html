@@ -226,25 +226,25 @@
 <figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">brew install dnsmasq</span><br></pre></td></tr></table></figure>
 
 <p>2、复制配置文件</p>
-<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">sudo <span class="built_in">cp</span> /usr/local/opt/dnsmasq/dnsmasq.conf.example /usr/local/etc/dnsmasq.conf</span><br></pre></td></tr></table></figure>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> <span class="built_in">cp</span> /usr/local/opt/dnsmasq/dnsmasq.conf.example /usr/local/etc/dnsmasq.conf</span><br></pre></td></tr></table></figure>
 
 <p>3、编辑配置文件</p>
-<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">sudo vim /usr/local/etc/dnsmasq.conf</span><br></pre></td></tr></table></figure>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> vim /usr/local/etc/dnsmasq.conf</span><br></pre></td></tr></table></figure>
 
 <p>修改（去除address&#x3D;前的#）：</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"># Add domains which you want to force to an IP address here.</span><br><span class="line"># The example below send any host in double-click.net to a local</span><br><span class="line"># web-server.</span><br><span class="line">address=/dev/127.0.0.1   #这样的意思就是访问 ********.dev 直接引导到 127.0.0.0</span><br></pre></td></tr></table></figure>
 
 <p>4、新建dns文件</p>
-<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">sudo <span class="built_in">mkdir</span> -p /etc/resolver</span><br><span class="line">sudo vim /etc/resolver/dev</span><br></pre></td></tr></table></figure>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> <span class="built_in">mkdir</span> <span class="attr">-p</span> /etc/resolver</span><br><span class="line"><span class="built_in">sudo</span> vim /etc/resolver/dev</span><br></pre></td></tr></table></figure>
 
 <p><strong>（PS：这里新建的文件叫 dev ,  因为我配置的域名结尾是 .dev，假如大家配置的是 .app ，这里新文件应该叫：app。同理，如果配置多个域名后续，就必须写入多个文件哦！）</strong> 写入：</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">nameserver 127.0.0.1</span><br></pre></td></tr></table></figure>
 
 <p>5、编辑开机自启动</p>
-<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">sudo <span class="built_in">cp</span> -fv /usr/local/opt/dnsmasq/*.plist /Library/LaunchDaemons</span><br><span class="line">sudo <span class="built_in">chown</span> root /Library/LaunchDaemons/homebrew.mxcl.dnsmasq.plist</span><br><span class="line">sudo launchctl load /Library/LaunchDaemons/homebrew.mxcl.dnsmasq.plist</span><br></pre></td></tr></table></figure>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> <span class="built_in">cp</span> <span class="attr">-fv</span> /usr/local/opt/dnsmasq/*.plist /Library/LaunchDaemons</span><br><span class="line"><span class="built_in">sudo</span> <span class="built_in">chown</span> root /Library/LaunchDaemons/homebrew.mxcl.dnsmasq.plist</span><br><span class="line"><span class="built_in">sudo</span> launchctl load /Library/LaunchDaemons/homebrew.mxcl.dnsmasq.plist</span><br></pre></td></tr></table></figure>
 
 <p>6、如果修改了配置文件，可以自行控制</p>
-<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">sudo launchctl stop homebrew.mxcl.dnsmasq</span><br><span class="line">sudo launchctl start homebrew.mxcl.dnsmasq</span><br></pre></td></tr></table></figure>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> launchctl stop homebrew.mxcl.dnsmasq</span><br><span class="line"><span class="built_in">sudo</span> launchctl start homebrew.mxcl.dnsmasq</span><br></pre></td></tr></table></figure>
 
 <p>7、测试</p>
 <figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ping abcd.dev</span><br></pre></td></tr></table></figure>
