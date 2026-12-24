@@ -23,7 +23,7 @@
   <meta name="description" content="Malvin Lok 的 Blog">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Malvin&#39;s Blog">
-<meta property="og:url" content="https://goodspb.com/page/4/index.html">
+<meta property="og:url" content="https://goodspb.com/posts/index.html">
 <meta property="og:site_name" content="Malvin&#39;s Blog">
 <meta property="og:description" content="Malvin Lok 的 Blog">
 <meta property="og:locale" content="zh_CN">
@@ -31,7 +31,7 @@
 <meta property="article:tag" content="Malvin goodspb">
 <meta name="twitter:card" content="summary">
 
-<link rel="canonical" href="https://goodspb.com/page/4/">
+<link rel="canonical" href="https://goodspb.com/posts/">
 
 
 <script id="page-configurations">
@@ -164,7 +164,7 @@
   
   
   <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="https://goodspb.com/2015/09/29/Linode%E7%9A%84centos-%E6%9B%B4%E6%96%B0%E9%98%B2%E7%81%AB%E5%A2%99%E6%97%B6%E5%87%BA%E7%8E%B0%E9%94%99%E8%AF%AF%EF%BC%9Asecurity-raw-nat-mangle-fi/">
+    <link itemprop="mainEntityOfPage" href="https://goodspb.com/2018/05/21/%E5%9C%A8CentOS-6.5-%E4%B8%AD%E5%AE%89%E8%A3%85-GCC-4.8/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.jpg">
@@ -178,7 +178,7 @@
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
           
-            <a href="/2015/09/29/Linode%E7%9A%84centos-%E6%9B%B4%E6%96%B0%E9%98%B2%E7%81%AB%E5%A2%99%E6%97%B6%E5%87%BA%E7%8E%B0%E9%94%99%E8%AF%AF%EF%BC%9Asecurity-raw-nat-mangle-fi/" class="post-title-link" itemprop="url">Linode的centos 更新防火墙时出现错误：security raw nat mangle fi</a>
+            <a href="/2018/05/21/%E5%9C%A8CentOS-6.5-%E4%B8%AD%E5%AE%89%E8%A3%85-GCC-4.8/" class="post-title-link" itemprop="url">在CentOS 6.5 中安装 GCC 4.8</a>
         </h2>
 
         <div class="post-meta">
@@ -188,7 +188,7 @@
               </span>
               <span class="post-meta-item-text">发表于</span>
 
-              <time title="创建时间：2015-09-29 16:11:22" itemprop="dateCreated datePublished" datetime="2015-09-29T16:11:22+08:00">2015-09-29</time>
+              <time title="创建时间：2018-05-21 14:00:54" itemprop="dateCreated datePublished" datetime="2018-05-21T14:00:54+08:00">2018-05-21</time>
             </span>
             <span class="post-meta-item">
               <span class="post-meta-item-icon">
@@ -211,16 +211,8 @@
     <div class="post-body" itemprop="articleBody">
 
       
-          <p>主要原因在于linode修改过centos的内核，导致 iptables和原来的不太一样，解决方案：</p>
-<p>vim &#x2F;etc&#x2F;init.d&#x2F;iptables</p>
-<p>查找：case “$i” in ， 将如下内容，</p>
-<p>for i in $tables; do<br>        echo -n “$i “<br>        case “$i” in<br>            raw)<br>                $IPTABLES -t raw -P PREROUTING $policy <br>                    &amp;&amp; $IPTABLES -t raw -P OUTPUT $policy <br>                    || let ret+&#x3D;1<br>                ;;<br>            filter)<br>                $IPTABLES -t filter -P INPUT $policy <br>                    &amp;&amp; $IPTABLES -t filter -P OUTPUT $policy <br>                    &amp;&amp; $IPTABLES -t filter -P FORWARD $policy <br>                    || let ret+&#x3D;1<br>                ;;<br>            nat)</p>
-<p>修改成：</p>
-<p>for i in $tables; do<br>   echo -n “$i “<br>   case “$i” in<br>       security)<br>          $IPTABLES -t filter -P INPUT $policy <br>               &amp;&amp; $IPTABLES -t filter -P OUTPUT $policy <br>               &amp;&amp; $IPTABLES -t filter -P FORWARD $policy <br>               || let ret+&#x3D;1<br>            ;;<br>       raw)<br>          $IPTABLES -t raw -P PREROUTING $policy <br>              &amp;&amp; $IPTABLES -t raw -P OUTPUT $policy <br>              || let ret+&#x3D;1<br>           ;;<br>       filter)<br>          $IPTABLES -t filter -P INPUT $policy <br>              &amp;&amp; $IPTABLES -t filter -P OUTPUT $policy <br>              &amp;&amp; $IPTABLES -t filter -P FORWARD $policy <br>              || let ret+&#x3D;1<br>           ;;<br>       nat)</p>
-<p>保存，重启</p>
-<p>&#x2F;etc&#x2F;init.d&#x2F;iptables restart</p>
-<p>大功告成！</p>
-
+          <p>因为最近使用 Dlib，要求使用 C++11，所以必须在 Centos 6.5上使用 gcc 4.8 以上版本，因此记录一下安装的过程:</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">cd</span> /etc/yum.repos.d</span><br><span class="line">wget http://people.centos.org/tru/devtools-2/devtools-2.repo -O /etc/yum.repos.d/devtools-2.repo</span><br><span class="line">yum install devtoolset-2-gcc devtoolset-2-binutils devtoolset-2-gcc-c++</span><br><span class="line">scl <span class="built_in">enable</span> devtoolset-2 bash</span><br></pre></td></tr></table></figure>
       
     </div>
 
@@ -239,7 +231,7 @@
   
   
   <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="https://goodspb.com/2015/09/05/%E5%AE%89%E8%A3%85phalcon%E6%97%B6%E5%87%BA%E7%8E%B0%E2%80%98ZEND_FE_END%E2%80%99-undeclared-here-(not-in-a-function)/">
+    <link itemprop="mainEntityOfPage" href="https://goodspb.com/2018/04/01/php5%E6%89%A9%E5%B1%95%E8%BF%81%E7%A7%BBphp7%E6%89%A9%E5%B1%95/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.jpg">
@@ -253,7 +245,7 @@
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
           
-            <a href="/2015/09/05/%E5%AE%89%E8%A3%85phalcon%E6%97%B6%E5%87%BA%E7%8E%B0%E2%80%98ZEND_FE_END%E2%80%99-undeclared-here-(not-in-a-function)/" class="post-title-link" itemprop="url">安装phalcon时出现‘ZEND_FE_END’ undeclared here (not in a function)</a>
+            <a href="/2018/04/01/php5%E6%89%A9%E5%B1%95%E8%BF%81%E7%A7%BBphp7%E6%89%A9%E5%B1%95/" class="post-title-link" itemprop="url">php5扩展迁移php7扩展</a>
         </h2>
 
         <div class="post-meta">
@@ -263,7 +255,7 @@
               </span>
               <span class="post-meta-item-text">发表于</span>
 
-              <time title="创建时间：2015-09-05 12:13:18" itemprop="dateCreated datePublished" datetime="2015-09-05T12:13:18+08:00">2015-09-05</time>
+              <time title="创建时间：2018-04-01 18:31:42" itemprop="dateCreated datePublished" datetime="2018-04-01T18:31:42+08:00">2018-04-01</time>
             </span>
             <span class="post-meta-item">
               <span class="post-meta-item-icon">
@@ -271,7 +263,7 @@
               </span>
               <span class="post-meta-item-text">分类于</span>
                 <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-                  <a href="/categories/phalcon/" itemprop="url" rel="index"><span itemprop="name">phalcon</span></a>
+                  <a href="/categories/PHP%E6%89%A9%E5%B1%95%E5%BC%80%E5%8F%91/" itemprop="url" rel="index"><span itemprop="name">PHP扩展开发</span></a>
                 </span>
             </span>
 
@@ -286,11 +278,10 @@
     <div class="post-body" itemprop="articleBody">
 
       
-          <p>出现这个问题的首要原因是phalcon不支持php5.3所导致的，大家可能觉得好奇怪，为何明明我的运行环境是php5.6，phalcon找到的却是5.3呢?  原因很简单，大家请到在终端输入: php -v 查看一下，你会发现你先上运行的环境和 php cli是不一样（我是centos 6.5），具体原因不谈谈，只需知道phalcon认错php了。因此，你的安装方式需要更改了！   一、查找php-config 首先，你要查找到你php-fpm 或 php-cgi 是用哪个php-config的，终端输入：</p>
-<p>sudo find &#x2F; -name php-config</p>
+          <p>记录一下PHP5扩展升级到PHP7扩展的一些点，覆盖十分不全，只是自己在工作中的遇到项目的一些改动。</p>
           <!--noindex-->
             <div class="post-button">
-              <a class="btn" href="/2015/09/05/%E5%AE%89%E8%A3%85phalcon%E6%97%B6%E5%87%BA%E7%8E%B0%E2%80%98ZEND_FE_END%E2%80%99-undeclared-here-(not-in-a-function)/#more" rel="contents">
+              <a class="btn" href="/2018/04/01/php5%E6%89%A9%E5%B1%95%E8%BF%81%E7%A7%BBphp7%E6%89%A9%E5%B1%95/#more" rel="contents">
                 阅读全文 &raquo;
               </a>
             </div>
@@ -314,7 +305,7 @@
   
   
   <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="https://goodspb.com/2015/08/29/CentOS%E4%B8%80%E5%88%86%E9%92%9F%E6%9B%B4%E6%8D%A2163%E7%9A%84yum%E6%BA%90/">
+    <link itemprop="mainEntityOfPage" href="https://goodspb.com/2018/03/21/Centos-6.5-%E4%B8%8B%E7%BC%96%E8%AF%91%E5%AE%89%E8%A3%85-php7.2.4/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.jpg">
@@ -328,7 +319,7 @@
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
           
-            <a href="/2015/08/29/CentOS%E4%B8%80%E5%88%86%E9%92%9F%E6%9B%B4%E6%8D%A2163%E7%9A%84yum%E6%BA%90/" class="post-title-link" itemprop="url">CentOS一分钟更换163的yum源</a>
+            <a href="/2018/03/21/Centos-6.5-%E4%B8%8B%E7%BC%96%E8%AF%91%E5%AE%89%E8%A3%85-php7.2.4/" class="post-title-link" itemprop="url">Centos 6.5 下编译安装 php7.2.4</a>
         </h2>
 
         <div class="post-meta">
@@ -338,584 +329,7 @@
               </span>
               <span class="post-meta-item-text">发表于</span>
 
-              <time title="创建时间：2015-08-29 22:31:41" itemprop="dateCreated datePublished" datetime="2015-08-29T22:31:41+08:00">2015-08-29</time>
-            </span>
-            <span class="post-meta-item">
-              <span class="post-meta-item-icon">
-                <i class="fa fa-folder-o"></i>
-              </span>
-              <span class="post-meta-item-text">分类于</span>
-                <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-                  <a href="/categories/Linux-Unix/" itemprop="url" rel="index"><span itemprop="name">Linux/Unix</span></a>
-                </span>
-            </span>
-
-          
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-
-      
-          <p>  1.下载repo文件： .代码如下:</p>
-<p>wget <a target="_blank" rel="noopener" href="http://mirrors.163.com/.help/CentOS6-Base-163.repo">http://mirrors.163.com/.help/CentOS6-Base-163.repo</a></p>
-<p>&#x2F;&#x2F;根据自己的需要哦。本人用的是centos 6.5的 2.备份并替换系统的repo文件 .代码如下:</p>
-<p>[root@localhost ~]# cd &#x2F;etc&#x2F;yum.repos.d&#x2F;</p>
-<p>[root@localhost ~]# mv CentOS-Base.repo CentOS-Base.repo.bak</p>
-<p>[root@localhost ~]# mv CentOS6-Base-163.repo CentOS-Base.repo</p>
-<p>3.执行yum源更新 .代码如下:</p>
-<p>[root@localhost ~]# yum clean all</p>
-<p>[root@localhost ~]# yum makecache</p>
-<p>[root@localhost ~]# yum update</p>
-
-      
-    </div>
-
-    
-    
-    
-      <footer class="post-footer">
-        <div class="post-eof"></div>
-      </footer>
-  </article>
-  
-  
-  
-
-      
-  
-  
-  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="https://goodspb.com/2015/08/07/%E8%B0%B7%E6%AD%8C%E6%94%AF%E4%BB%98-Google-Play-In-app-Billing-%E6%9C%8D%E5%8A%A1%E7%AB%AF%E9%AA%8C%E8%AF%81%EF%BC%88PHP%E6%8F%8F%E8%BF%B0%EF%BC%89/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.jpg">
-      <meta itemprop="name" content="Malvin Lok (AKA goodspb)">
-      <meta itemprop="description" content="Malvin Lok 的 Blog">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="Malvin's Blog">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          
-            <a href="/2015/08/07/%E8%B0%B7%E6%AD%8C%E6%94%AF%E4%BB%98-Google-Play-In-app-Billing-%E6%9C%8D%E5%8A%A1%E7%AB%AF%E9%AA%8C%E8%AF%81%EF%BC%88PHP%E6%8F%8F%E8%BF%B0%EF%BC%89/" class="post-title-link" itemprop="url">谷歌支付 Google Play In-app Billing 服务端验证（PHP描述）</a>
-        </h2>
-
-        <div class="post-meta">
-            <span class="post-meta-item">
-              <span class="post-meta-item-icon">
-                <i class="fa fa-calendar-o"></i>
-              </span>
-              <span class="post-meta-item-text">发表于</span>
-
-              <time title="创建时间：2015-08-07 14:19:55" itemprop="dateCreated datePublished" datetime="2015-08-07T14:19:55+08:00">2015-08-07</time>
-            </span>
-            <span class="post-meta-item">
-              <span class="post-meta-item-icon">
-                <i class="fa fa-folder-o"></i>
-              </span>
-              <span class="post-meta-item-text">分类于</span>
-                <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-                  <a href="/categories/PHP/" itemprop="url" rel="index"><span itemprop="name">PHP</span></a>
-                </span>
-            </span>
-
-          
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-
-      
-          <h4 id="前提"><a href="#前提" class="headerlink" title="前提"></a>前提</h4><p>好了，二话不说，先扔一个链接： <a target="_blank" rel="noopener" href="https://developer.android.com/google/play/billing/billing_reference.html#getBuyIntent">https://developer.android.com/google/play/billing/billing_reference.html#getBuyIntent</a> 以上是谷歌支付 Google Play In-app Billing 的服务器验证说明文档。 支付的时候，Android 客户端 通过调用 <code>getBuyIntent()</code> 方法获得以下 3个 参数：</p>
-<ol>
-<li>RESPONSE_CODE</li>
-<li>INAPP_PURCHASE_DATA</li>
-<li>INAPP_DATA_SIGNATURE</li>
-</ol>
-          <!--noindex-->
-            <div class="post-button">
-              <a class="btn" href="/2015/08/07/%E8%B0%B7%E6%AD%8C%E6%94%AF%E4%BB%98-Google-Play-In-app-Billing-%E6%9C%8D%E5%8A%A1%E7%AB%AF%E9%AA%8C%E8%AF%81%EF%BC%88PHP%E6%8F%8F%E8%BF%B0%EF%BC%89/#more" rel="contents">
-                阅读全文 &raquo;
-              </a>
-            </div>
-          <!--/noindex-->
-        
-      
-    </div>
-
-    
-    
-    
-      <footer class="post-footer">
-        <div class="post-eof"></div>
-      </footer>
-  </article>
-  
-  
-  
-
-      
-  
-  
-  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="https://goodspb.com/2015/07/15/PHP-%E6%95%B0%E7%BB%84%E6%B8%B8%E6%A0%87/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.jpg">
-      <meta itemprop="name" content="Malvin Lok (AKA goodspb)">
-      <meta itemprop="description" content="Malvin Lok 的 Blog">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="Malvin's Blog">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          
-            <a href="/2015/07/15/PHP-%E6%95%B0%E7%BB%84%E6%B8%B8%E6%A0%87/" class="post-title-link" itemprop="url">PHP 数组游标</a>
-        </h2>
-
-        <div class="post-meta">
-            <span class="post-meta-item">
-              <span class="post-meta-item-icon">
-                <i class="fa fa-calendar-o"></i>
-              </span>
-              <span class="post-meta-item-text">发表于</span>
-
-              <time title="创建时间：2015-07-15 18:47:46" itemprop="dateCreated datePublished" datetime="2015-07-15T18:47:46+08:00">2015-07-15</time>
-            </span>
-            <span class="post-meta-item">
-              <span class="post-meta-item-icon">
-                <i class="fa fa-folder-o"></i>
-              </span>
-              <span class="post-meta-item-text">分类于</span>
-                <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-                  <a href="/categories/PHP/" itemprop="url" rel="index"><span itemprop="name">PHP</span></a>
-                </span>
-            </span>
-
-          
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-
-      
-          <p>某次面试的过程中，被问到关于 数组游标的问题，我还傻乎乎的写了个 $a[count($a)-1] ，以为[ ] 就是游标，那个尴尬简直绕梁3日。所以要mark 一下何为 “游标” ！   <strong>一、那什么是“游标”呢？</strong> 当定义一个数组的时候，数组当中包含一个所谓的“指针”，初始化的时候指向数组当中下表为0的值。 例如：</p>
-<pre><code>$transport = array(&#39;foot&#39;, &#39;bike&#39;, &#39;car&#39;, &#39;plane&#39;);
-</code></pre>
-<p>这个时候，游标就指向 foot 这个值哦。   </p>
-          <!--noindex-->
-            <div class="post-button">
-              <a class="btn" href="/2015/07/15/PHP-%E6%95%B0%E7%BB%84%E6%B8%B8%E6%A0%87/#more" rel="contents">
-                阅读全文 &raquo;
-              </a>
-            </div>
-          <!--/noindex-->
-        
-      
-    </div>
-
-    
-    
-    
-      <footer class="post-footer">
-        <div class="post-eof"></div>
-      </footer>
-  </article>
-  
-  
-  
-
-      
-  
-  
-  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="https://goodspb.com/2015/07/09/ThinkPHP-3.2-%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8%E8%87%AA%E5%AE%9A%E4%B9%89%E7%B1%BB%E5%BA%94%E8%AF%A5%E6%94%BE%E7%BD%AE%E5%9C%A8%E4%BB%80%E4%B9%88%E7%9B%AE%E5%BD%95/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.jpg">
-      <meta itemprop="name" content="Malvin Lok (AKA goodspb)">
-      <meta itemprop="description" content="Malvin Lok 的 Blog">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="Malvin's Blog">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          
-            <a href="/2015/07/09/ThinkPHP-3.2-%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8%E8%87%AA%E5%AE%9A%E4%B9%89%E7%B1%BB%E5%BA%94%E8%AF%A5%E6%94%BE%E7%BD%AE%E5%9C%A8%E4%BB%80%E4%B9%88%E7%9B%AE%E5%BD%95/" class="post-title-link" itemprop="url">ThinkPHP 3.2 如何使用自定义类，应该放置在什么目录</a>
-        </h2>
-
-        <div class="post-meta">
-            <span class="post-meta-item">
-              <span class="post-meta-item-icon">
-                <i class="fa fa-calendar-o"></i>
-              </span>
-              <span class="post-meta-item-text">发表于</span>
-
-              <time title="创建时间：2015-07-09 16:54:34" itemprop="dateCreated datePublished" datetime="2015-07-09T16:54:34+08:00">2015-07-09</time>
-            </span>
-            <span class="post-meta-item">
-              <span class="post-meta-item-icon">
-                <i class="fa fa-folder-o"></i>
-              </span>
-              <span class="post-meta-item-text">分类于</span>
-                <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-                  <a href="/categories/Thinkphp/" itemprop="url" rel="index"><span itemprop="name">Thinkphp</span></a>
-                </span>
-            </span>
-
-          
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-
-      
-          <p>TP 一直觉得是PHP入门的最佳框架，很适合国内的敏捷开发环境！ 曾经有一个问题，就是，如果我需要自定义一个类，那我应该放置在哪个目录？然后在控制器当中应该如何引用呢？   </p>
-<p><strong>一、自定义类放置的目录：</strong> </p>
-<p>我们需要在项目的模块下（默认是Home）下新建一个叫”Lib”的文件夹，然后往里面放置我们的类，当然，明明规则用TP默认的明明规则，加入我们的类名叫：myclass ，我们的类文件名就叫：myclass.class.php <a href="/images/2015/07/QQ%E5%9B%BE%E7%89%8720150709164707.png"><img src="/images/2015/07/QQ%E5%9B%BE%E7%89%8720150709164707.png" alt="QQ图片20150709164707"></a>     </p>
-          <!--noindex-->
-            <div class="post-button">
-              <a class="btn" href="/2015/07/09/ThinkPHP-3.2-%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8%E8%87%AA%E5%AE%9A%E4%B9%89%E7%B1%BB%E5%BA%94%E8%AF%A5%E6%94%BE%E7%BD%AE%E5%9C%A8%E4%BB%80%E4%B9%88%E7%9B%AE%E5%BD%95/#more" rel="contents">
-                阅读全文 &raquo;
-              </a>
-            </div>
-          <!--/noindex-->
-        
-      
-    </div>
-
-    
-    
-    
-      <footer class="post-footer">
-        <div class="post-eof"></div>
-      </footer>
-  </article>
-  
-  
-  
-
-      
-  
-  
-  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="https://goodspb.com/2015/07/05/Laravel-%E5%A6%82%E4%BD%95%E6%96%B9%E4%BE%BF%E7%9A%84%E4%BD%BF%E7%94%A8SASS-(-%E4%BD%BF%E7%94%A8elixir-&&-gulp-)/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.jpg">
-      <meta itemprop="name" content="Malvin Lok (AKA goodspb)">
-      <meta itemprop="description" content="Malvin Lok 的 Blog">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="Malvin's Blog">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          
-            <a href="/2015/07/05/Laravel-%E5%A6%82%E4%BD%95%E6%96%B9%E4%BE%BF%E7%9A%84%E4%BD%BF%E7%94%A8SASS-(-%E4%BD%BF%E7%94%A8elixir-&&-gulp-)/" class="post-title-link" itemprop="url">Laravel 如何方便的使用SASS ( 使用elixir && gulp )</a>
-        </h2>
-
-        <div class="post-meta">
-            <span class="post-meta-item">
-              <span class="post-meta-item-icon">
-                <i class="fa fa-calendar-o"></i>
-              </span>
-              <span class="post-meta-item-text">发表于</span>
-
-              <time title="创建时间：2015-07-05 20:32:17" itemprop="dateCreated datePublished" datetime="2015-07-05T20:32:17+08:00">2015-07-05</time>
-            </span>
-            <span class="post-meta-item">
-              <span class="post-meta-item-icon">
-                <i class="fa fa-folder-o"></i>
-              </span>
-              <span class="post-meta-item-text">分类于</span>
-                <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-                  <a href="/categories/laravel/" itemprop="url" rel="index"><span itemprop="name">laravel</span></a>
-                </span>
-            </span>
-
-          
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-
-      
-          <p>Laravel 中有很多是否好用的工具，真是得laravel者得天下（哈哈哈~~）。 小弟用的版本是 laravel 5.1 。 以下亲自测试可用：   <strong>一、安装 node.js</strong> 因为elixir 建基础于 gulp ，而 gulp 是nodejs的产物，所以需要到<a target="_blank" rel="noopener" href="http://nodejs.org/">http://nodejs.org</a> 中安装，请点击图片中“ install “即可 <a href="/images/2015/07/QQ%E5%9B%BE%E7%89%8720150705165422.png"><img src="/images/2015/07/QQ%E5%9B%BE%E7%89%8720150705165422.png" alt="QQ图片20150705165422"></a> 然后在终端 或者 cmd 中运行 node -v 确实是否安装成功，成功如下图： <a href="/images/2015/07/QQ%E5%9B%BE%E7%89%8720150705165606.png"><img src="/images/2015/07/QQ%E5%9B%BE%E7%89%8720150705165606.png" alt="QQ图片20150705165606"></a>     **二、安装 gulp ** 终端 或者 cmd 中运行 npm install –global gulp ，成功的时候得到如下结果： <a href="/images/2015/07/QQ%E6%88%AA%E5%9B%BE20150705195329.png"><img src="/images/2015/07/QQ%E6%88%AA%E5%9B%BE20150705195329.png" alt="QQ截图20150705195329"></a>   <strong>三、安装 laravel5 目录下的 node.js 配置依赖，配置文件为：package.json ，大家可以打开看看；</strong> 1、首先进入 laravel 所在目录 2、然后运行：npm install PS: 如果在mac下，可能还要：</p>
-<p>sudo chown -R $USER ~&#x2F;.npm<br>sudo chown -R $USER &#x2F;usr&#x2F;local</p>
-<p>3、结果如下： <a href="/images/2015/07/QQ%E6%88%AA%E5%9B%BE20150705195741.png"><img src="/images/2015/07/QQ%E6%88%AA%E5%9B%BE20150705195741.png" alt="QQ截图20150705195741"></a>   （第一行的错误不知道是啥，知道的告知一声）</p>
-          <!--noindex-->
-            <div class="post-button">
-              <a class="btn" href="/2015/07/05/Laravel-%E5%A6%82%E4%BD%95%E6%96%B9%E4%BE%BF%E7%9A%84%E4%BD%BF%E7%94%A8SASS-(-%E4%BD%BF%E7%94%A8elixir-&&-gulp-)/#more" rel="contents">
-                阅读全文 &raquo;
-              </a>
-            </div>
-          <!--/noindex-->
-        
-      
-    </div>
-
-    
-    
-    
-      <footer class="post-footer">
-        <div class="post-eof"></div>
-      </footer>
-  </article>
-  
-  
-  
-
-      
-  
-  
-  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="https://goodspb.com/2015/06/29/%E5%9C%A8Nginx-%E4%B8%8B%E8%BF%90%E8%A1%8C-Laravel5.1-%E7%9A%84%E9%85%8D%E7%BD%AE/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.jpg">
-      <meta itemprop="name" content="Malvin Lok (AKA goodspb)">
-      <meta itemprop="description" content="Malvin Lok 的 Blog">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="Malvin's Blog">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          
-            <a href="/2015/06/29/%E5%9C%A8Nginx-%E4%B8%8B%E8%BF%90%E8%A1%8C-Laravel5.1-%E7%9A%84%E9%85%8D%E7%BD%AE/" class="post-title-link" itemprop="url">在Nginx 下运行 Laravel5.1 的配置</a>
-        </h2>
-
-        <div class="post-meta">
-            <span class="post-meta-item">
-              <span class="post-meta-item-icon">
-                <i class="fa fa-calendar-o"></i>
-              </span>
-              <span class="post-meta-item-text">发表于</span>
-
-              <time title="创建时间：2015-06-29 20:47:37" itemprop="dateCreated datePublished" datetime="2015-06-29T20:47:37+08:00">2015-06-29</time>
-            </span>
-            <span class="post-meta-item">
-              <span class="post-meta-item-icon">
-                <i class="fa fa-folder-o"></i>
-              </span>
-              <span class="post-meta-item-text">分类于</span>
-                <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-                  <a href="/categories/laravel/" itemprop="url" rel="index"><span itemprop="name">laravel</span></a>
-                </span>
-            </span>
-
-          
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-
-      
-          <p><strong>一、nginx 的 vhost.conf 配置：</strong></p>
-<pre><code>server &#123;
-    listen  80;  
-    server_name sub.domain.com;  
-    set $root_path &#39;/srv/www/default&#39;;  
-    root $root_path;  
-  
-    index index.php index.html index.htm;  
-  
-    try_files $uri $uri/ @rewrite;  
-  
-    location @rewrite &#123;  
-        rewrite ^/(.*)$ /index.php?_url=/$1;  
-    &#125;  
-  
-    location ~ \\.php &#123;  
-  
-        fastcgi_pass 127.0.0.1:9000;  
-        fastcgi_index /index.php;  
-  
-        fastcgi\_split\_path_info       ^(.+\\.php)(/.+)$;  
-        fastcgi\_param PATH\_INFO       $fastcgi\_path\_info;  
-        fastcgi\_param PATH\_TRANSLATED $document\_root$fastcgi\_path_info;  
-        fastcgi\_param SCRIPT\_FILENAME $document\_root$fastcgi\_script_name;  
-        include                       fastcgi_params;
-    &#125;  
-  
-    location ~* ^/(css|img|js|flv|swf|download)/(.+)$ &#123;  
-        root $root_path;  
-    &#125;  
-  
-    location ~ /\\.ht &#123;  
-        deny all;  
-    &#125;  
-&#125;
-</code></pre>
-<p><strong>二、测试：</strong> 在CentOS6.5  + Nginx1.8.0 +Laravel5.1测试通过 在windows 7 +Nginx1.6.5+Laravel5.1测试通过</p>
-
-      
-    </div>
-
-    
-    
-    
-      <footer class="post-footer">
-        <div class="post-eof"></div>
-      </footer>
-  </article>
-  
-  
-  
-
-      
-  
-  
-  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="https://goodspb.com/2015/05/06/Mac-%E4%B8%8B%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E6%9C%80%E4%BD%B3%E5%AE%9E%E8%B7%B5/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.jpg">
-      <meta itemprop="name" content="Malvin Lok (AKA goodspb)">
-      <meta itemprop="description" content="Malvin Lok 的 Blog">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="Malvin's Blog">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          
-            <a href="/2015/05/06/Mac-%E4%B8%8B%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E6%9C%80%E4%BD%B3%E5%AE%9E%E8%B7%B5/" class="post-title-link" itemprop="url">Mac 下开发工具最佳实践</a>
-        </h2>
-
-        <div class="post-meta">
-            <span class="post-meta-item">
-              <span class="post-meta-item-icon">
-                <i class="fa fa-calendar-o"></i>
-              </span>
-              <span class="post-meta-item-text">发表于</span>
-
-              <time title="创建时间：2015-05-06 15:18:12" itemprop="dateCreated datePublished" datetime="2015-05-06T15:18:12+08:00">2015-05-06</time>
-            </span>
-            <span class="post-meta-item">
-              <span class="post-meta-item-icon">
-                <i class="fa fa-folder-o"></i>
-              </span>
-              <span class="post-meta-item-text">分类于</span>
-                <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-                  <a href="/categories/mac/" itemprop="url" rel="index"><span itemprop="name">mac</span></a>
-                </span>
-            </span>
-
-          
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-
-      
-          <p>自从使用了 Mac 来做开发环境之后，感觉是回不去了，各种开源的软件都建基于 *inx 系统，例如想玩 Swoole ？嘿嘿，自己收集一下比较有感觉的软件： 一、GUI ：</p>
-<ol>
-<li><p> Sequel Pro : Mysql GUI , 最好用了。</p>
-</li>
-<li><p> MysqlWorkbench, 真心一般般，太繁琐。</p>
-</li>
-<li><p>phpMyAdmin: Mysql Web GUI, 请原谅我是一个 PHPer。</p>
-</li>
-<li><p>phpRedisAdmin: Redis Web  GUI , 同上。</p>
-</li>
-<li><p>Beanstalk console: Beanstalk Web GUI, 同上。</p>
-</li>
-<li><p>Robomongo:  mongoDB GUI</p>
-</li>
-<li><p>SmartGit：Git GUI，超级好用，比sourceTree好用多了，提交树清晰可见</p>
-</li>
-</ol>
-          <!--noindex-->
-            <div class="post-button">
-              <a class="btn" href="/2015/05/06/Mac-%E4%B8%8B%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E6%9C%80%E4%BD%B3%E5%AE%9E%E8%B7%B5/#more" rel="contents">
-                阅读全文 &raquo;
-              </a>
-            </div>
-          <!--/noindex-->
-        
-      
-    </div>
-
-    
-    
-    
-      <footer class="post-footer">
-        <div class="post-eof"></div>
-      </footer>
-  </article>
-  
-  
-  
-
-      
-  
-  
-  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="https://goodspb.com/2015/02/24/Mac-%E4%B8%8B%E8%AE%A9%E7%BB%88%E7%AB%AF-ls-%E5%91%BD%E4%BB%A4%E5%AF%B9%E4%B8%8D%E5%90%8C%E6%96%87%E4%BB%B6%E7%B1%BB%E5%9E%8B%E7%9D%80%E8%89%B2/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.jpg">
-      <meta itemprop="name" content="Malvin Lok (AKA goodspb)">
-      <meta itemprop="description" content="Malvin Lok 的 Blog">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="Malvin's Blog">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          
-            <a href="/2015/02/24/Mac-%E4%B8%8B%E8%AE%A9%E7%BB%88%E7%AB%AF-ls-%E5%91%BD%E4%BB%A4%E5%AF%B9%E4%B8%8D%E5%90%8C%E6%96%87%E4%BB%B6%E7%B1%BB%E5%9E%8B%E7%9D%80%E8%89%B2/" class="post-title-link" itemprop="url">Mac 下让终端 ls 命令对不同文件类型着色</a>
-        </h2>
-
-        <div class="post-meta">
-            <span class="post-meta-item">
-              <span class="post-meta-item-icon">
-                <i class="fa fa-calendar-o"></i>
-              </span>
-              <span class="post-meta-item-text">发表于</span>
-
-              <time title="创建时间：2015-02-24 09:51:22" itemprop="dateCreated datePublished" datetime="2015-02-24T09:51:22+08:00">2015-02-24</time>
+              <time title="创建时间：2018-03-21 14:20:12" itemprop="dateCreated datePublished" datetime="2018-03-21T14:20:12+08:00">2018-03-21</time>
             </span>
             <span class="post-meta-item">
               <span class="post-meta-item-icon">
@@ -927,7 +341,7 @@
                 </span>
                   ，
                 <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-                  <a href="/categories/Linux-Unix/mac/" itemprop="url" rel="index"><span itemprop="name">mac</span></a>
+                  <a href="/categories/Linux-Unix/PHP/" itemprop="url" rel="index"><span itemprop="name">PHP</span></a>
                 </span>
             </span>
 
@@ -942,11 +356,554 @@
     <div class="post-body" itemprop="articleBody">
 
       
-          <p>打开终端，输入：</p>
-<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">vim .bash_profile</span><br></pre></td></tr></table></figure>
+          <p>公司服务器还是处于centos6.5的版本，因此，最近在改php扩展的时候，还是需要先在 centos6 下测试一下插件，所以搞了个虚拟机安装起 centos , 在编译一下 php7.2 的源码，期间遇到的问题都记录一下。</p>
           <!--noindex-->
             <div class="post-button">
-              <a class="btn" href="/2015/02/24/Mac-%E4%B8%8B%E8%AE%A9%E7%BB%88%E7%AB%AF-ls-%E5%91%BD%E4%BB%A4%E5%AF%B9%E4%B8%8D%E5%90%8C%E6%96%87%E4%BB%B6%E7%B1%BB%E5%9E%8B%E7%9D%80%E8%89%B2/#more" rel="contents">
+              <a class="btn" href="/2018/03/21/Centos-6.5-%E4%B8%8B%E7%BC%96%E8%AF%91%E5%AE%89%E8%A3%85-php7.2.4/#more" rel="contents">
+                阅读全文 &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
+      
+    </div>
+
+    
+    
+    
+      <footer class="post-footer">
+        <div class="post-eof"></div>
+      </footer>
+  </article>
+  
+  
+  
+
+      
+  
+  
+  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://goodspb.com/2018/03/03/Linux%E6%97%A5%E5%BF%97%E6%9F%A5%E7%9C%8B%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4%E5%A4%A7%E5%85%A8/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.jpg">
+      <meta itemprop="name" content="Malvin Lok (AKA goodspb)">
+      <meta itemprop="description" content="Malvin Lok 的 Blog">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="Malvin's Blog">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          
+            <a href="/2018/03/03/Linux%E6%97%A5%E5%BF%97%E6%9F%A5%E7%9C%8B%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4%E5%A4%A7%E5%85%A8/" class="post-title-link" itemprop="url">Linux日志查看常用命令大全</a>
+        </h2>
+
+        <div class="post-meta">
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="fa fa-calendar-o"></i>
+              </span>
+              <span class="post-meta-item-text">发表于</span>
+
+              <time title="创建时间：2018-03-03 18:04:31" itemprop="dateCreated datePublished" datetime="2018-03-03T18:04:31+08:00">2018-03-03</time>
+            </span>
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="fa fa-folder-o"></i>
+              </span>
+              <span class="post-meta-item-text">分类于</span>
+                <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+                  <a href="/categories/Linux-Unix/" itemprop="url" rel="index"><span itemprop="name">Linux/Unix</span></a>
+                </span>
+            </span>
+
+          
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+
+      
+          <h3 id="1、cat命令："><a href="#1、cat命令：" class="headerlink" title="1、cat命令："></a><strong>1、cat命令：</strong></h3><p><strong>功能：</strong>1）显示整个文件。 示例： $ cat fileName 2）把文件串连接后传到基本输出，如将几个文件合并为一个文件或输出到屏幕。 示例： $ cat file1 file2 &gt; file 说明：把档案串连接后传到基本输出(屏幕或加 &gt; fileName 到另一个档案) **     cat参数详解：** -n 或 –number 由 1 开始对所有输出的行数编号 -b 或 –number-nonblank 和 -n 相似，只不过对于空白行不编号 -s 或 –squeeze-blank 当遇到有连续两行以上的空白行，就代换为一行的空白行 -v 或 –show-nonprinting</p>
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/2018/03/03/Linux%E6%97%A5%E5%BF%97%E6%9F%A5%E7%9C%8B%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4%E5%A4%A7%E5%85%A8/#more" rel="contents">
+                阅读全文 &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
+      
+    </div>
+
+    
+    
+    
+      <footer class="post-footer">
+        <div class="post-eof"></div>
+      </footer>
+  </article>
+  
+  
+  
+
+      
+  
+  
+  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://goodspb.com/2018/02/28/2018%E9%97%A8%E7%BD%97%E5%B8%81XMR%E6%8C%96%E7%9F%BF%E6%95%99%E7%A8%8B/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.jpg">
+      <meta itemprop="name" content="Malvin Lok (AKA goodspb)">
+      <meta itemprop="description" content="Malvin Lok 的 Blog">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="Malvin's Blog">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          
+            <a href="/2018/02/28/2018%E9%97%A8%E7%BD%97%E5%B8%81XMR%E6%8C%96%E7%9F%BF%E6%95%99%E7%A8%8B/" class="post-title-link" itemprop="url">2018门罗币XMR挖矿教程</a>
+        </h2>
+
+        <div class="post-meta">
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="fa fa-calendar-o"></i>
+              </span>
+              <span class="post-meta-item-text">发表于</span>
+
+              <time title="创建时间：2018-02-28 00:47:37" itemprop="dateCreated datePublished" datetime="2018-02-28T00:47:37+08:00">2018-02-28</time>
+            </span>
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="fa fa-folder-o"></i>
+              </span>
+              <span class="post-meta-item-text">分类于</span>
+                <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+                  <a href="/categories/%E5%8C%BA%E5%9D%97%E9%93%BE/" itemprop="url" rel="index"><span itemprop="name">区块链</span></a>
+                </span>
+            </span>
+
+          
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+
+      
+          <h3 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h3><p>挖矿这种东西，其实什么时候都十分讲求时效性，这段时间尝试了一下用CPU来挖门罗币（XMR），可谓惨惨惨，先放一下战绩： <a href="/images/2018/02/QQ%E6%88%AA%E5%9B%BE20180228000204.png"><img src="/images/2018/02/QQ%E6%88%AA%E5%9B%BE20180228000204-1024x656.png"></a> 是的，你并没有看错，这大概是挖了4天的成功，我连矿池的手续费都为挖出来，泪目( Ĭ ^ Ĭ )……当然，我不是说我现在挖门罗币没有收益，我这个仅仅是开着玩而已，CPU挖起来十分费力，算力跟不上真正的显卡矿机。具体的显卡矿机的算力后面给出。 </p>
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/2018/02/28/2018%E9%97%A8%E7%BD%97%E5%B8%81XMR%E6%8C%96%E7%9F%BF%E6%95%99%E7%A8%8B/#more" rel="contents">
+                阅读全文 &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
+      
+    </div>
+
+    
+    
+    
+      <footer class="post-footer">
+        <div class="post-eof"></div>
+      </footer>
+  </article>
+  
+  
+  
+
+      
+  
+  
+  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://goodspb.com/2018/02/15/PHP%E6%89%A9%E5%B1%95%E5%BC%80%E5%8F%91%EF%BC%883%EF%BC%89--%E5%88%9B%E5%BB%BA%E7%B1%BBclass/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.jpg">
+      <meta itemprop="name" content="Malvin Lok (AKA goodspb)">
+      <meta itemprop="description" content="Malvin Lok 的 Blog">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="Malvin's Blog">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          
+            <a href="/2018/02/15/PHP%E6%89%A9%E5%B1%95%E5%BC%80%E5%8F%91%EF%BC%883%EF%BC%89--%E5%88%9B%E5%BB%BA%E7%B1%BBclass/" class="post-title-link" itemprop="url">PHP扩展开发（3）- 创建类class</a>
+        </h2>
+
+        <div class="post-meta">
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="fa fa-calendar-o"></i>
+              </span>
+              <span class="post-meta-item-text">发表于</span>
+
+              <time title="创建时间：2018-02-15 20:05:38" itemprop="dateCreated datePublished" datetime="2018-02-15T20:05:38+08:00">2018-02-15</time>
+            </span>
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="fa fa-folder-o"></i>
+              </span>
+              <span class="post-meta-item-text">分类于</span>
+                <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+                  <a href="/categories/PHP%E6%89%A9%E5%B1%95%E5%BC%80%E5%8F%91/" itemprop="url" rel="index"><span itemprop="name">PHP扩展开发</span></a>
+                </span>
+            </span>
+
+          
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+
+      
+          <p>当然了，现代编程语言当然少不了 <strong>类(Class)</strong> 这种元素，这一篇我们来看一下如何在PHP扩展中创建一个类。</p>
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/2018/02/15/PHP%E6%89%A9%E5%B1%95%E5%BC%80%E5%8F%91%EF%BC%883%EF%BC%89--%E5%88%9B%E5%BB%BA%E7%B1%BBclass/#more" rel="contents">
+                阅读全文 &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
+      
+    </div>
+
+    
+    
+    
+      <footer class="post-footer">
+        <div class="post-eof"></div>
+      </footer>
+  </article>
+  
+  
+  
+
+      
+  
+  
+  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://goodspb.com/2018/02/13/PHP%E6%89%A9%E5%B1%95%E5%BC%80%E5%8F%91%EF%BC%882%EF%BC%89--%E5%88%9B%E5%BB%BA%E5%87%BD%E6%95%B0/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.jpg">
+      <meta itemprop="name" content="Malvin Lok (AKA goodspb)">
+      <meta itemprop="description" content="Malvin Lok 的 Blog">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="Malvin's Blog">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          
+            <a href="/2018/02/13/PHP%E6%89%A9%E5%B1%95%E5%BC%80%E5%8F%91%EF%BC%882%EF%BC%89--%E5%88%9B%E5%BB%BA%E5%87%BD%E6%95%B0/" class="post-title-link" itemprop="url">PHP扩展开发（2）- 创建函数</a>
+        </h2>
+
+        <div class="post-meta">
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="fa fa-calendar-o"></i>
+              </span>
+              <span class="post-meta-item-text">发表于</span>
+
+              <time title="创建时间：2018-02-13 22:17:04" itemprop="dateCreated datePublished" datetime="2018-02-13T22:17:04+08:00">2018-02-13</time>
+            </span>
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="fa fa-folder-o"></i>
+              </span>
+              <span class="post-meta-item-text">分类于</span>
+                <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+                  <a href="/categories/PHP%E6%89%A9%E5%B1%95%E5%BC%80%E5%8F%91/" itemprop="url" rel="index"><span itemprop="name">PHP扩展开发</span></a>
+                </span>
+            </span>
+
+          
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+
+      
+          <p>在我们日常使用 PHP 当中，当然少不了使用 PHP提供的内部函数，例如：file_get_contents &#x2F; file_put_contents &#x2F; trim &#x2F; array_flip… 等等。因为PHP刚开始面向过程的语言的（C&#x2F;perl的综合体），所以单独的函数很重要。本文讨论如何在 PHP扩展中写自己的方法。 在开始之前，我们需要先了解一下 <strong>hello.c</strong> 文件的一些结构，按照上一篇文章生成的扩展 hello 来展开我们本章的描述，未看过的可以先查阅<a target="_blank" rel="noopener" href="https://www.goodspb.com/php%e6%89%a9%e5%b1%95%e5%bc%80%e5%8f%91%ef%bc%881%ef%bc%89-%e6%96%b0%e5%bb%ba%e6%89%a9%e5%b1%95/">《PHP扩展开发（1）-初识扩展》</a>。</p>
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/2018/02/13/PHP%E6%89%A9%E5%B1%95%E5%BC%80%E5%8F%91%EF%BC%882%EF%BC%89--%E5%88%9B%E5%BB%BA%E5%87%BD%E6%95%B0/#more" rel="contents">
+                阅读全文 &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
+      
+    </div>
+
+    
+    
+    
+      <footer class="post-footer">
+        <div class="post-eof"></div>
+      </footer>
+  </article>
+  
+  
+  
+
+      
+  
+  
+  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://goodspb.com/2018/02/10/PHP%E6%89%A9%E5%B1%95%E5%BC%80%E5%8F%91%EF%BC%881%EF%BC%89-%E5%88%9D%E8%AF%86%E6%89%A9%E5%B1%95/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.jpg">
+      <meta itemprop="name" content="Malvin Lok (AKA goodspb)">
+      <meta itemprop="description" content="Malvin Lok 的 Blog">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="Malvin's Blog">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          
+            <a href="/2018/02/10/PHP%E6%89%A9%E5%B1%95%E5%BC%80%E5%8F%91%EF%BC%881%EF%BC%89-%E5%88%9D%E8%AF%86%E6%89%A9%E5%B1%95/" class="post-title-link" itemprop="url">PHP扩展开发（1）-初识扩展</a>
+        </h2>
+
+        <div class="post-meta">
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="fa fa-calendar-o"></i>
+              </span>
+              <span class="post-meta-item-text">发表于</span>
+
+              <time title="创建时间：2018-02-10 01:23:02" itemprop="dateCreated datePublished" datetime="2018-02-10T01:23:02+08:00">2018-02-10</time>
+            </span>
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="fa fa-folder-o"></i>
+              </span>
+              <span class="post-meta-item-text">分类于</span>
+                <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+                  <a href="/categories/PHP%E6%89%A9%E5%B1%95%E5%BC%80%E5%8F%91/" itemprop="url" rel="index"><span itemprop="name">PHP扩展开发</span></a>
+                </span>
+            </span>
+
+          
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+
+      
+          <h3 id="PHP-扩展开发（一）：新建扩展"><a href="#PHP-扩展开发（一）：新建扩展" class="headerlink" title="PHP 扩展开发（一）：新建扩展"></a>PHP 扩展开发（一）：新建扩展</h3><blockquote>
+<p>本文在 <strong>php 7.1</strong> 的基础上描述，请大家注意哦。</p>
+</blockquote>
+<h4 id="1、下载PHP源码"><a href="#1、下载PHP源码" class="headerlink" title="1、下载PHP源码"></a>1、下载PHP源码</h4><p>最简单的，就是直接 clone github 的源码，怎么使用 git 就不做介绍了。</p>
+<pre><code>cd ~
+git clone git@github.com:php/php-src.git 
+</code></pre>
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/2018/02/10/PHP%E6%89%A9%E5%B1%95%E5%BC%80%E5%8F%91%EF%BC%881%EF%BC%89-%E5%88%9D%E8%AF%86%E6%89%A9%E5%B1%95/#more" rel="contents">
+                阅读全文 &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
+      
+    </div>
+
+    
+    
+    
+      <footer class="post-footer">
+        <div class="post-eof"></div>
+      </footer>
+  </article>
+  
+  
+  
+
+      
+  
+  
+  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://goodspb.com/2017/11/20/ffmpeg-%E5%BE%AA%E7%8E%AF%E6%8E%A8%E6%B5%81-RTMP/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.jpg">
+      <meta itemprop="name" content="Malvin Lok (AKA goodspb)">
+      <meta itemprop="description" content="Malvin Lok 的 Blog">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="Malvin's Blog">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          
+            <a href="/2017/11/20/ffmpeg-%E5%BE%AA%E7%8E%AF%E6%8E%A8%E6%B5%81-RTMP/" class="post-title-link" itemprop="url">ffmpeg 循环推流 RTMP</a>
+        </h2>
+
+        <div class="post-meta">
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="fa fa-calendar-o"></i>
+              </span>
+              <span class="post-meta-item-text">发表于</span>
+
+              <time title="创建时间：2017-11-20 01:29:07" itemprop="dateCreated datePublished" datetime="2017-11-20T01:29:07+08:00">2017-11-20</time>
+            </span>
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="fa fa-folder-o"></i>
+              </span>
+              <span class="post-meta-item-text">分类于</span>
+                <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+                  <a href="/categories/Linux-Unix/" itemprop="url" rel="index"><span itemprop="name">Linux/Unix</span></a>
+                </span>
+            </span>
+
+          
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+
+      
+          <pre><code>ffmpeg -threads 2 -re -fflags +genpts -stream_loop -1 -i &quot;xxxxx.mp4&quot; -acodec copy -vcodec copy -f flv -y &quot;rtmp://pili-publish.pili.echohu.top/1314xicong/huxicongp?expire=1468471134&amp;token=olwdBfksR8ycLmFPVEytGwjrwEs=&quot;
+</code></pre>
+
+      
+    </div>
+
+    
+    
+    
+      <footer class="post-footer">
+        <div class="post-eof"></div>
+      </footer>
+  </article>
+  
+  
+  
+
+      
+  
+  
+  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://goodspb.com/2017/09/04/C%E8%AF%AD%E8%A8%80%E5%BD%93%E4%B8%AD%E7%9A%84OOP/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.jpg">
+      <meta itemprop="name" content="Malvin Lok (AKA goodspb)">
+      <meta itemprop="description" content="Malvin Lok 的 Blog">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="Malvin's Blog">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          
+            <a href="/2017/09/04/C%E8%AF%AD%E8%A8%80%E5%BD%93%E4%B8%AD%E7%9A%84OOP/" class="post-title-link" itemprop="url">C语言当中的OOP</a>
+        </h2>
+
+        <div class="post-meta">
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="fa fa-calendar-o"></i>
+              </span>
+              <span class="post-meta-item-text">发表于</span>
+
+              <time title="创建时间：2017-09-04 19:11:36" itemprop="dateCreated datePublished" datetime="2017-09-04T19:11:36+08:00">2017-09-04</time>
+            </span>
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="fa fa-folder-o"></i>
+              </span>
+              <span class="post-meta-item-text">分类于</span>
+                <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+                  <a href="/categories/C-C/" itemprop="url" rel="index"><span itemprop="name">C/C++</span></a>
+                </span>
+            </span>
+
+          
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+
+      
+          <h3 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h3><p>最近搞 Unix编程 &amp; PHP扩展开发 搞得不亦乐乎，忽然，凭我低下的C语言掌控能力，忽然看到一个不能理解的片段（来自Swoole):</p>
+<pre><code>struct _swReactor
+&#123;
+    /*
+         .... 省略100行
+        */
+
+    int (*add)(swReactor *, int fd, int fdtype);
+    int (*set)(swReactor *, int fd, int fdtype);
+    int (*del)(swReactor *, int fd);
+    int (*wait)(swReactor *, struct timeval *);
+    void (*free)(swReactor *);
+
+    int (*setHandle)(swReactor *, int fdtype, swReactor_handle);
+    swDefer_callback *defer_callback_list;
+
+    void (*onTimeout)(swReactor *);
+    void (*onFinish)(swReactor *);
+
+    void (*enable_accept)(swReactor *);
+
+    int (*write)(swReactor *, int, void *, int);
+    int (*close)(swReactor *, int);
+    int (*defer)(swReactor *, swCallback, void *);
+&#125;;
+</code></pre>
+<p>嗯嗯嗯嗯？ 为何在 struct 里面有函数指针？作者想干什么？ 哦，继续往下看代码，发现，原来是在用C写OOP。</p>
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/2017/09/04/C%E8%AF%AD%E8%A8%80%E5%BD%93%E4%B8%AD%E7%9A%84OOP/#more" rel="contents">
                 阅读全文 &raquo;
               </a>
             </div>
@@ -969,7 +926,7 @@
 
   
   <nav class="pagination">
-    <a class="extend prev" rel="prev" href="/page/3/"><i class="fa fa-angle-left" aria-label="上一页"></i></a><a class="page-number" href="/">1</a><span class="space">&hellip;</span><a class="page-number" href="/page/3/">3</a><span class="page-number current">4</span><a class="page-number" href="/page/5/">5</a><span class="space">&hellip;</span><a class="page-number" href="/page/7/">7</a><a class="extend next" rel="next" href="/page/5/"><i class="fa fa-angle-right" aria-label="下一页"></i></a>
+    <span class="page-number current">1</span><a class="page-number" href="/posts/page/2/">2</a><span class="space">&hellip;</span><a class="page-number" href="/posts/page/7/">7</a><a class="extend next" rel="next" href="/posts/page/2/"><i class="fa fa-angle-right" aria-label="下一页"></i></a>
   </nav>
 
 
